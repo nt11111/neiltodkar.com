@@ -103,11 +103,11 @@ function ProjectCard({ project, index, progress, range, targetScale }: CardProps
         <div className="mt-4 flex gap-3 sm:mt-6 sm:gap-4">
           <div className="flex w-[40%] flex-col gap-3 sm:gap-4">
             {/* vh caps keep each pinned card inside a laptop-height viewport */}
-            <CardImage focus={project.imageFocus} src={project.images[0]} alt={project.alts[0]} height="clamp(100px, min(16vw, 18vh), 230px)" />
-            <CardImage focus={project.imageFocus} src={project.images[1]} alt={project.alts[1]} height="clamp(120px, min(22vw, 24vh), 340px)" />
+            <CardImage focus={project.imageFocus} square={project.squareImages} src={project.images[0]} alt={project.alts[0]} height="clamp(100px, min(16vw, 18vh), 230px)" />
+            <CardImage focus={project.imageFocus} square={project.squareImages} src={project.images[1]} alt={project.alts[1]} height="clamp(120px, min(22vw, 24vh), 340px)" />
           </div>
           <div className="w-[60%]">
-            <CardImage focus={project.imageFocus} src={project.images[2]} alt={project.alts[2]} height="100%" />
+            <CardImage focus={project.imageFocus} square={project.squareImages} src={project.images[2]} alt={project.alts[2]} height="100%" />
           </div>
         </div>
       </motion.article>
@@ -120,11 +120,13 @@ function CardImage({
   alt,
   height,
   focus = 'top',
+  square = false,
 }: {
   src: string;
   alt: string;
   height: string;
   focus?: 'top' | 'center';
+  square?: boolean;
 }) {
   return (
     <img
@@ -132,7 +134,7 @@ function CardImage({
       alt={alt}
       loading="lazy"
       decoding="async"
-      className="w-full rounded-[40px] object-cover sm:rounded-[50px] md:rounded-[60px]"
+      className={`w-full object-cover ${square ? 'border border-[#D7E2EA]/20' : 'rounded-[40px] sm:rounded-[50px] md:rounded-[60px]'}`}
       style={{ height, objectPosition: focus }}
     />
   );

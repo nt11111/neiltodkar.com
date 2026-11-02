@@ -34,8 +34,9 @@ export const nav = [
 // Scrolling image strip under the hero: screenshots and outputs of real work.
 export const marquee = {
   rowOne: [
-    { src: '/media/work/ark-home.webp', alt: 'ARK course platform home page' },
+    { src: '/media/work/ark-home.webp', alt: 'ARK home page with the Hull logo drawn large' },
     { src: '/media/work/cad-overlay-tower.webp', alt: 'Walls, doors and windows detected on an apartment floor plan' },
+    { src: '/media/work/flowstate-leak.webp', alt: 'FlowState naming a leaking toilet and walking through the fix' },
     { src: '/media/work/deca-home.webp', alt: 'AVHS DECA Hub home page' },
     { src: '/media/work/sat-home.webp', alt: 'Protocol Console SAT trainer dashboard' },
     { src: '/media/work/arxiv.webp', alt: 'The Transparency Trap paper on arXiv' },
@@ -47,11 +48,12 @@ export const marquee = {
   rowTwo: [
     { src: '/media/work/nexla.webp', alt: 'Nexla whitepaper on privacy and trustworthy AI' },
     { src: '/media/work/sat-build.webp', alt: 'Protocol Console practice set builder' },
-    { src: '/media/work/ark-courses.webp', alt: 'ARK course catalog' },
+    { src: '/media/work/ark-courses.webp', alt: 'ARK course catalog: AI Aware, AI Literate and AI Fluent' },
     { src: '/media/work/cad-overlay-farmhouse.webp', alt: 'Detected walls on a farmhouse floor plan' },
+    { src: '/media/work/flowstate-bill.webp', alt: 'FlowState home, bill forecast and room detail screens' },
     { src: '/media/work/deca-faq.webp', alt: 'AVHS DECA Hub FAQ page' },
     { src: '/media/work/cad-model-tower.webp', alt: '3D model of an apartment floor generated from a plan' },
-    { src: '/media/work/ark-workshops.webp', alt: 'ARK workshops page' },
+    { src: '/media/work/ark-parents.webp', alt: 'ARK page for parents' },
     { src: '/media/work/sat-progress.webp', alt: 'Protocol Console progress view' },
     { src: '/media/work/sat-test.webp', alt: 'Protocol Console timed practice test setup' },
   ],
@@ -76,7 +78,7 @@ export const services = [
   {
     name: 'Teaching',
     description:
-      'I founded ARK, an AI literacy initiative whose workshops have reached 200+ K-12 students, and I run training for a 140-member DECA chapter.',
+      'I founded ARK (AI Readiness Kollective), free AI-literacy courses for K-12 whose workshops have reached 200+ students, and I run training for a 140-member DECA chapter.',
   },
   {
     name: 'Competition',
@@ -94,6 +96,8 @@ export type Project = {
   link?: { label: string; href: string };
   pending?: string;
   imageFocus?: 'top' | 'center';
+  // Square corners on the card's screenshots (ARK's own design is all straight lines).
+  squareImages?: boolean;
   images: [string, string, string];
   alts: [string, string, string];
 };
@@ -104,11 +108,12 @@ export const projects: Project[] = [
     category: 'Founder · Sole engineer',
     period: '2026 – Present',
     summary:
-      'A free AI-literacy course platform for K-12: 3 courses and 17 modules, a lesson player, accounts, cross-device progress and verifiable certificates. Workshops have reached 200+ students.',
-    stack: 'Astro · React · TypeScript · Firebase · 100+ Playwright tests',
+      'AI Readiness Kollective: free AI-literacy courses for K-12. Three courses and 17 modules with read-aloud lessons, cross-device progress, certificates and an AI practice tool. Redesigned in October 2026; workshops have reached 200+ students.',
+    stack: 'Astro · React · TypeScript · Firebase · Netlify · 100+ Playwright tests',
     link: { label: 'Live Project', href: 'https://aireadiness4kids.org' },
-    images: ['/media/work/ark-courses.webp', '/media/work/ark-workshops.webp', '/media/work/ark-lesson.webp'],
-    alts: ['ARK course catalog', 'ARK workshops page', 'An ARK lesson on bias in AI'],
+    squareImages: true,
+    images: ['/media/work/ark-courses.webp', '/media/work/ark-lesson.webp', '/media/work/ark-home.webp'],
+    alts: ['ARK course catalog: AI Aware, AI Literate and AI Fluent', 'An ARK lesson on bias in AI', 'ARK home page with the Hull logo drawn large'],
   },
   {
     name: VENTURE_NAME,
@@ -121,6 +126,22 @@ export const projects: Project[] = [
     imageFocus: 'center',
     images: ['/media/work/cad-overlay-farmhouse.webp', '/media/work/cad-model.webp', '/media/work/cad-overlay-tower.webp'],
     alts: ['Detected walls on a farmhouse floor plan', '3D CAD model generated from a floor plan', 'Walls, doors and windows detected on an apartment floor plan'],
+  },
+  {
+    name: 'FlowState',
+    category: 'Congressional App Challenge · Team of 3',
+    period: 'Oct 2026',
+    summary:
+      'A home water app that names the exact fixture wasting water, walks you through the fix, and confirms it is fixed by sensor. Renters can send the repair request, with evidence, straight to their landlord. Submitted to the 2026 Congressional App Challenge; winners are announced in December.',
+    stack: 'SwiftUI · WidgetKit · React · TypeScript · Cloudflare Workers',
+    link: { label: 'Live Demo', href: 'https://flowstate-demo.neiltodkar.workers.dev' },
+    imageFocus: 'center',
+    images: ['/media/work/flowstate-setup.webp', '/media/work/flowstate-fixed.webp', '/media/work/flowstate-leak.webp'],
+    alts: [
+      'FlowState sensor setup with a live water test',
+      'FlowState drafting a landlord request and confirming the fix',
+      'FlowState naming a leaking toilet and walking through the fix',
+    ],
   },
   {
     name: 'AVHS DECA Hub',
@@ -178,8 +199,7 @@ export const research = [
 export const experience = [
   { role: 'Go-to-Market Intern', org: 'FluidCloud', period: 'Jun 2026 – Present' },
   { role: 'AI and Ethics Research Intern', org: 'Nexla', period: 'Jun – Dec 2025' },
-  { role: 'Director of Training', org: 'Amador Valley DECA', period: '2026 – Present' },
-  { role: 'Founder', org: 'ARK · AI Readiness Kollective', period: 'Jan 2026 – Present' },
+  { role: 'Director of Training', org: 'Amador Valley DECA', period: '2026 – Present' },  { role: 'Founder', org: 'ARK · AI Readiness Kollective', period: 'Jan 2026 – Present' },
   { role: 'Tabla Instructor & Performer', org: 'Tarang Music Academy', period: '2017 – Present' },
 ];
 
